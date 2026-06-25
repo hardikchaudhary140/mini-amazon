@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4 text-center">
+    Products
+</h1>
+
+<div class="alert alert-primary">
+
+    Welcome
+    <strong>{{ request.user.username }}</strong>
+
+</div>
+
+<!-- FILTER FORM -->
+
+<form method="GET" class="card p-3 mb-4 shadow-sm">
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search Product"
+                value="{{ request.GET.search }}"
+            >
+
+        </div>
+
+        <div class="col-md-3">
+
+            <input
+                type="number"
+                name="min_price"
+                class="form-control"
+                placeholder="Min Price"
+                value="{{ request.GET.min_price }}"
+            >
+
+        </div>
+
+        <div class="col-md-3">
+
+            <input
+                type="number"
+                name="max_price"
+                class="form-control"
+                placeholder="Max Price"
+                value="{{ request.GET.max_price }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button
+                type="submit"
+                class="btn btn-primary w-100"
+            >
+                Filter
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<!-- PRODUCTS -->
+
+<div class="row">
+
+    {% for product in products %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    {% if product.image %}
+
+                     <img
+                        src="{{ product.image.url }}"
+                        class="card-img-top mb-3"
+                        alt="{{ product.name }}"
+                        style="height: 250px; object-fit: contain;"
+                     >
+   
+                    {% endif %}
+
+                    <h3 class="card-title">
+                        {{ product.name }}
+                    </h3>
+
+                    <hr>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹{{ product.price }}
+                    </p>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ product.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        ₹{{ product.total }}
+                    </p>
+                    <p>
+                        <strong>Category:</strong>
+                        {{ product.category }}
+                    </p>
+
+
+                    <a
+                        href="/cart/add-page/{{ product.id }}/"
+                        class="btn btn-success w-100"
+                    >
+                        Add To Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="text-center">
+
+            <h2>No Products Found</h2>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- PAGINATION -->
+
+<nav class="mt-4">
+
+    <ul class="pagination justify-content-end">
+
+        {% if products.has_previous %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="?page={{ products.previous_page_number }}"
+                >
+                    Previous
+                </a>
+
+            </li>
+
+        {% endif %}
+
+        {% for num in products.paginator.page_range %}
+
+            {% if products.number == num %}
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+                        {{ num }}
+                    </span>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item">
+
+                    <a
+                        class="page-link"
+                        href="?page={{ num }}"
+                    >
+                        {{ num }}
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% if products.has_next %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="?page={{ products.next_page_number }}"
+                >
+                    Next
+                </a>
+
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endblock %}
+
+

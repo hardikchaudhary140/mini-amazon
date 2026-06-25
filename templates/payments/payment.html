@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">
+
+    Payment Page
+
+</h1>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h3 class="mb-3">
+
+            Order Summary
+
+        </h3>
+
+        <hr>
+
+        {% for item in cart_items %}
+
+            <div class="mb-3">
+
+                <h5>
+
+                    {{ item.product.name }}
+
+                </h5>
+
+                <p>
+
+                    Quantity:
+                    {{ item.quantity }}
+
+                </p>
+
+                <p>
+
+                    Total:
+                    ₹{{ item.total }}
+
+                </p>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+        <h3 class="mb-4">
+
+            Grand Total:
+            ₹{{ grand_total }}
+
+        </h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Select Payment Method
+
+                </label>
+
+                <select
+                    name="payment_method"
+                    class="form-select"
+                >
+
+                    <option value="COD">
+                        Cash On Delivery
+                    </option>
+
+                    <option value="UPI">
+                        UPI
+                    </option>
+
+                    <option value="CARD">
+                        Card
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success w-100"
+            >
+
+                Proceed To Pay
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

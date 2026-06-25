@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4 text-center">
+    My Cart
+</h1>
+
+<div class="alert alert-success">
+
+    Welcome
+    <strong>{{ request.user.username }}</strong>
+
+</div>
+
+{% for item in cart_items %}
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h3>
+                {{ item.product.name }}
+            </h3>
+
+            <hr>
+
+            <p>
+                <strong>Price:</strong>
+                ₹{{ item.product.price }}
+            </p>
+
+            <p>
+                <strong>Quantity:</strong>
+                {{ item.quantity }}
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+                ₹{{ item.total }}
+            </p>
+
+            <div class="d-flex gap-2">
+
+                <a
+                    href="/cart/increase/{{ item.id }}/"
+                    class="btn btn-success"
+                >
+                    +
+                </a>
+
+                <a
+                    href="/cart/decrease/{{ item.id }}/"
+                    class="btn btn-warning"
+                >
+                    -
+                </a>
+
+                <a
+                    href="/cart/delete-page/{{ item.id }}/"
+                    class="btn btn-danger"
+                >
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% empty %}
+
+    <div class="alert alert-danger">
+
+        Cart is Empty
+
+    </div>
+
+{% endfor %}
+
+<div class="card shadow mb-4">
+
+    <div class="card-body text-center">
+
+        <h2>
+
+            Grand Total:
+            ₹{{ grand_total }}
+
+        </h2>
+
+    </div>
+
+</div>
+
+{% if cart_items %}
+
+    <div class="text-center">
+
+        <a
+            href="/payments/page/"
+            class="btn btn-primary btn-lg"
+        >
+
+            Proceed To Checkout
+
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
